@@ -330,19 +330,23 @@
   .nav-product::before{
     content:"";
     position:absolute;
-    top:0; bottom:0;
-    left:-4px; right:-4px;   /* 8px short of each sidebar edge */
+    /* Hover / active band: across the full sidebar width and a little taller
+       than the row (it reaches into the gaps, so the spacing stays the same). */
+    top:-4px; bottom:-3px;
+    left:-2px; right:-2px;   /* same span as the active page plate (marker included) */
     border-radius:6px;
     background:var(--row-hover);
     opacity:0;
     z-index:-1;
     transition:opacity .18s var(--ease), background .18s var(--ease);
   }
-  .nav-product:hover::before{ opacity:1; }
-  .nav-product:active::before{ opacity:1; background:#e5e9ec; }
+  /* No hover fill on product rows — hovering only reveals the chevron. */
+  .nav-product:hover::before,
+  .nav-product:active::before{ opacity:0; }
   /* One fill, not two: the active product has no row fill of its own (just the
      accent colour and its icon on a white chip) — the fill belongs to the
      active page under it, so the two plates no longer merge into one block. */
+  /* Active product: no fill at all — only the heavier label marks it. */
   .nav-group.active-product > .nav-product::before,
   .nav-group.active-product > .nav-product:hover::before,
   .nav-group.active-product > .nav-product:active::before{ opacity:0; }
@@ -356,12 +360,15 @@
     flex-shrink:0;
     transition:background .18s var(--ease);
   }
+  /* Active product icon: highlighted chip — white with a light grey outline
+     and a soft shadow. */
   .nav-group.active-product > .nav-product .icon-chip{
-    background:var(--l1-product-chip);
-    box-shadow:0 0 0 1px #dde1e5, 0 1px 2px rgba(10,13,18,.08);
+    background:#fff;
+    box-shadow:0 0 0 1px #e6e9ec, 0 1px 2px rgba(10,13,18,.06);   /* light grey outline */
   }
   .nav-product .icon-chip svg{ width:24px;height:24px; color:var(--text-primary); transition:color .18s var(--ease); }
-  .nav-group.active-product > .nav-product .icon-chip svg{ color:var(--l1-product); }
+  .nav-group.active-product > .nav-product .icon-chip svg{ color:var(--accent); }   /* active product icon: accent */
+
 
   .nav-product .label-row{
     flex:1;
@@ -384,7 +391,7 @@
     overflow:hidden;
     transition:color .18s var(--ease);
   }
-  .nav-group.active-product > .nav-product .label{ color:var(--l1-product); font-weight:500; }
+  .nav-group.active-product > .nav-product .label{ color:var(--accent); font-weight:500; }   /* active product name: accent */
 
   .nav-product .chev{
     width:18px;height:18px;
@@ -421,8 +428,8 @@
   .nav-sub{
     display:flex;
     flex-direction:column;
-    gap:6px;
-    padding-top:6px;
+    gap:2px;   /* pages sit closer together (was 6px) */
+    padding-top:2px;   /* and closer to the product name (was 6px) */
     position:relative;
     opacity:0;
     transform:translateY(-4px);
@@ -477,22 +484,23 @@
     border-radius:4px;
     cursor:pointer;
     text-decoration:none;
-    font-weight:500;
+    font-weight:400;   /* inactive pages: regular */
     font-size:14px;
     line-height:18px;
     letter-spacing:.2px;
-    color:var(--text-page);
+    color:var(--text-page);   /* page names: black */
     position:relative;
     z-index:1;
     transition:background var(--menu-fade), color var(--menu-fade);
   }
+  .nav-page:hover{ color:var(--text-page); }
   /* Active marker: a bar on the very left edge of the fill, full height. */
   .nav-page::before{
     content:"";
     position:absolute;
-    left:-4px; top:0; bottom:0;
+    left:-2px; top:1px; bottom:-1px;   /* on the plate's left edge; the light part starts at the product icons' edge */
     width:4px;
-    border-radius:4px 0 0 4px;
+    border-radius:6px 0 0 6px;         /* follows the plate's rounded left corners */
     background:var(--l1-text);
     opacity:0;
     transition:opacity var(--menu-fade);
@@ -502,17 +510,20 @@
   .nav-page::after{
     content:"";
     position:absolute;
-    top:0; bottom:0;
-    left:-4px; right:-4px;   /* 8px short of each sidebar edge */
-    border-radius:4px;
+    /* Full sidebar width; starts 1px lower so it meets the active product's
+       band edge to edge (that band reaches 3px below its row, the gap is 2px). */
+    top:1px; bottom:-1px;
+    left:-2px; right:-2px;   /* 4px marker + light part from the product icons' left edge; same span as the product hover */
+    border-radius:6px;
     background:var(--page-hover);
     opacity:0;
     z-index:-1;
     transition:opacity var(--menu-fade), background var(--menu-fade);
   }
   .nav-page:hover::after{ opacity:1; }
+  /* Active page: #E9F3F5 plate, same geometry as the hover. */
   .nav-page.active::after,
-  .nav-page.active:hover::after{ opacity:1; background:var(--l1-fill); }
+  .nav-page.active:hover::after{ opacity:1; background:#e9f3f5; }
   .nav-page-text{
     overflow:hidden;
     text-overflow:ellipsis;
@@ -523,7 +534,8 @@
   .nav-page:hover{ background:transparent; }
   .nav-page.active{
     background:transparent;
-    color:var(--l1-text);
+    color:var(--accent);   /* active page text: accent */
+    font-weight:500;
   }
   .nav-page.active:hover{ background:transparent; }
   .badge-counter{
@@ -677,7 +689,7 @@
 
   /* ---- Sidebar scrolling: the page list scrolls on its own, the domain title stays put ---- */
   .sidebar{ overflow:visible; }
-  .nav{ flex:1; min-height:0; overflow-y:auto; margin:0 -8px; padding:0 8px; width:auto; }
+  .nav{ flex:1; min-height:0; overflow-y:auto; margin:0 -12px; padding:0 12px; width:auto; }   /* edge to edge, so the active product band reaches both sides */
 
   /* The apps-menu glyph shown inline in text, on a small grey plate. */
   .apps-glyph{ display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; margin:-2px 1px -2px 5px; vertical-align:middle;
